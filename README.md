@@ -1,7 +1,6 @@
 # Proportionalität prüfen – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-proportionalitaet-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-proportionalitaet-demo.streamlit.app/)**
 
 Teil der Linie **Überlebenszeit** (zensierte Zeiten bis zum Ereignis) in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“.
 Der Vorgänger [`cox-regression-demo`](https://github.com/sebastian-hanisch/cox-regression-demo) baut Merkmale ein, ohne die Grundform der Abholrate festzulegen. Diese Demo prüft die eine Annahme, auf der das beruht:
@@ -20,20 +19,22 @@ Cox schätzt **einen** Koeffizienten für den Unterschied der Gruppen. Kreuzen s
 **Kernfrage:** Wie erkennt man, dass das Verhältnis nicht konstant ist, und wie viel sagt ein Test, der nichts findet? **Nicht signifikant heißt nicht proportional:** bei leichter Verletzung und 100 je Gruppe verwirft
 der Test in 70 von 200 (35,0 %) der Läufe (Experiment 3).
 
-## Befunde und Korrekturen gegenüber dem Plan
+## Befunde und Korrekturen gegenüber der ersten Messung
 
-- **Eigene Zahlen statt der Vormessung.** Die Vormessung nutzte numpy-Zufall, die Demo SplitMix64; die Zahlen weichen zufallsbedingt ab (Tabellen unten, Spalte „Vormessung“). Der Kern der Demo reproduziert die Vormessung von V9 mit denselben
-  numpy-Zufallszahlen auf alle Stellen (−0,304 / +0,554 / −1,624; Scratch-Lauf, nicht im Repo); die Abweichung liegt also im Zufall, nicht im Verfahren. Die Gegenprobe mit 600 Läufen und anderen Seeds ergibt −0,319 ± 0,006,
+Die erste Messung ist ein einfaches Skript, das vor dem Bau der Demo lief (NumPy-Zufall, 200 Läufe); die Demo selbst rechnet mit SplitMix64. Ihre Zahlen stehen als Vergleichswerte in den Spalten „erste Messung“ der Tabellen unten.
+
+- **Eigene Zahlen statt der ersten Messung.** Die erste Messung nutzte NumPy-Zufall, die Demo SplitMix64; die Zahlen weichen zufallsbedingt ab (Tabellen unten, Spalte „erste Messung“). Der Kern der Demo reproduziert die erste Messung der Kreuzungswelt mit denselben
+  NumPy-Zufallszahlen auf alle Stellen (−0,304 / +0,554 / −1,624; einmaliger Lauf, nicht im Repo); die Abweichung liegt also im Zufall, nicht im Verfahren. Die Gegenprobe mit 600 Läufen und anderen Seeds ergibt −0,319 ± 0,006,
   +0,534 ± 0,008 und −1,611 ± 0,011.
-- **Verwerfensraten:** die Planwerte (6,5 / 30,0 / 89,0 / 100 % bei 100 je Gruppe, 5,0 / 74,5 / 100 / 100 % bei 300) liegen innerhalb der Streuung von 200 Läufen von den hier gemessenen; die Reihenfolge und die Aussage
+- **Verwerfensraten:** die Werte der ersten Messung (6,5 / 30,0 / 89,0 / 100 % bei 100 je Gruppe, 5,0 / 74,5 / 100 / 100 % bei 300) liegen innerhalb der Streuung von 200 Läufen von den hier gemessenen; die Reihenfolge und die Aussage
   „leichte Verletzung bei 100 je Gruppe in weniger als der Hälfte der Läufe“ bleiben (70 von 200 (35,0 %), Gegenprobe 192 von 600).
-- **Residuen skaliert und geglättet.** Der Plan nennt „Schoenfeld-Residuen mit Glättung“. Hier werden die Residuen skaliert (damit sie um β̂ bzw. β(t) liegen, siehe 📐) und mit einem selbst gebauten Gauß-Kern-Glätter über den Rang der
+- **Residuen skaliert und geglättet.** Ursprünglich vorgesehen waren Schoenfeld-Residuen mit Glättung. Hier werden die Residuen skaliert (damit sie um β̂ bzw. β(t) liegen, siehe 📐) und mit einem selbst gebauten Gauß-Kern-Glätter über den Rang der
   Ereigniszeit geglättet. Der Glätter ist an den simulierten Welten gemessen (Tabelle „Glättung“): innen nah an der Wahrheit, am rechten Rand zur Mitte hin verzerrt.
-- **Ergänzt gegenüber dem Plan:** die Phasengrenze ist ein Regler (der Plan nannte sie als gewählt, ohne Messung); Experiment 1 hat ein Eingabefeld statt eines festen Beispiels, damit die Randfälle (Zeit 0, nur ein Ereigniszeitpunkt, ein einziges Ereignis)
+- **Ergänzt gegenüber der ersten Messung:** die Phasengrenze ist ein Regler (in der ersten Messung war sie fest gewählt, ohne Messung); Experiment 1 hat ein Eingabefeld statt eines festen Beispiels, damit die Randfälle (Zeit 0, nur ein Ereigniszeitpunkt, ein einziges Ereignis)
   in der App mit Meldung sichtbar sind.
-- **Kern (Kopie aus `ueberlebenszeit-planung/kern/uz_core.py`, Stand 2026-11-10):** neu sind nur `schoenfeld_at` und `score_at` (Residuen bei vorgegebenem β); enthalten ist die Korrektur, dass `cox_fit` bei einem einzigen Ereignis
+- **Kern (Kopie des gemeinsamen Kerns `uz_core.py` der Überlebenszeit-Linie, Stand 2026-11-10):** neu sind nur `schoenfeld_at` und `score_at` (Residuen bei vorgegebenem β); enthalten ist die Korrektur, dass `cox_fit` bei einem einzigen Ereignis
   (verkappte perfekte Trennung, Standardfehler > 50 oder |β̂| > 20) `ok = False` meldet statt β̂ ≈ 16.
-- **Randfälle des Plans und des Orakelberichts A2:** Zeit 0 (Fehlermeldung, nicht stilles χ² = 0), nur ein Ereigniszeitpunkt (Probe „nicht berechenbar“), Phase ohne Ereignisse, späte Phase mit leerer Gruppe, perfekte Trennung: je ein Test
+- **Randfälle:** Zeit 0 (Fehlermeldung, nicht stilles χ² = 0), nur ein Ereigniszeitpunkt (Probe „nicht berechenbar“), Phase ohne Ereignisse, späte Phase mit leerer Gruppe, perfekte Trennung: je ein Test
   (`tests/test_edge_cases.py`, `tests/test_core.py`, `tests/test_eckfaelle.py`), in der App jeweils Meldung statt Zahl.
 
 ## Modell
@@ -59,7 +60,7 @@ Standardfehler einer Rate aus 200 Läufen: bis 3,5 Prozentpunkte.
 
 **1. Kreuzung (Formen 2 und 0,6, gleicher Median, 150 je Gruppe):**
 
-| Phase | Cox-β̂ für B gegen A (Mittel ± Standardfehler über 200 Läufe) | Vormessung (`out_uz_v9_bis_v11.txt`) |
+| Phase | Cox-β̂ für B gegen A (Mittel ± Standardfehler über 200 Läufe) | erste Messung (einfaches Skript, NumPy-Zufall) |
 |---|---|---|
 | gesamt | −0,331 ± 0,011 | −0,304 ± 0,010 |
 | früh (Zeit ≤ 4) | +0,513 ± 0,014 | +0,554 ± 0,013 |
@@ -85,7 +86,7 @@ Gegenprobe auf Stabilität (600 Läufe, anderer Seed-Bereich):
 
 **3. Verwerfensrate des Proportionalitätstests** (Score-Test auf Gruppe × Rang der Ereigniszeit, Niveau 5 %; A Skala 6 und Form 1,5, B Hazard-Verhältnis 1,8 bei Tag 5, Ausnahme: Kreuzung mit gleichem Median und A mit Form 2):
 
-| Welt | je Gruppe 100 | Vormessung | je Gruppe 300 | Vormessung |
+| Welt | je Gruppe 100 | erste Messung | je Gruppe 300 | erste Messung |
 |---|---|---|---|---|
 | keine (gleiche Form 1,5) | 9 von 200 (4,5 %) | 6,5 % | 12 von 200 (6,0 %) | 5,0 % |
 | leicht (Form von B 1,2) | 70 von 200 (35,0 %) | 30,0 % | 159 von 200 (79,5 %) | 74,5 % |
@@ -114,9 +115,8 @@ Kreuzung bei 300 je Gruppe in allen 200 Läufen. **Nicht signifikant heißt nich
 
 Innen (Tag 2 und 5) liegt die Glättung höchstens 0,16 neben der Wahrheit; bei Tag 10 liegt sie in den drei verletzten Welten über der Wahrheit (zur Mitte hin verzerrt), in der Welt ohne Verletzung stimmt sie.
 
-**Zahl → Test.** `tests/test_claims.py` rechnet V9 und eine Verwerfenszelle exakt neu (die Datei gehört zum Stand des Codes), prüft jede Aussage dieses Abschnitts (Vorzeichen, Reihenfolge, Niveau, Wachstum mit Verletzung und n, Gegenprobe innerhalb von drei Standardfehlern, Glättung)
-und dass jede Zahl dieser Tabellen in der README steht. Die übrigen Zellen rechnet nur das Messskript nach (Laufzeit rund drei Minuten): **Messung dieser README, nicht im Test.** Die Zahlen der Vormessungsspalten sind Vergleichswerte aus
-`ueberlebenszeit-planung/vormessung/out_uz_v9_bis_v11.txt` und `out_uz_v16_bis_v19.txt`, hier nicht neu gerechnet.
+**Zahl → Test.** `tests/test_claims.py` rechnet die Kreuzungswelt (Befund 1) und eine Verwerfenszelle exakt neu (die Datei gehört zum Stand des Codes), prüft jede Aussage dieses Abschnitts (Vorzeichen, Reihenfolge, Niveau, Wachstum mit Verletzung und n, Gegenprobe innerhalb von drei Standardfehlern, Glättung)
+und dass jede Zahl dieser Tabellen in der README steht. Die übrigen Zellen rechnet nur das Messskript nach (Laufzeit rund drei Minuten): **Messung dieser README, nicht im Test.** Die Zahlen der Spalten „erste Messung“ sind Vergleichswerte aus dem einfachen Skript (NumPy-Zufall, 200 Läufe), hier nicht neu gerechnet.
 
 ## Ehrliche Grenzen
 
@@ -171,7 +171,7 @@ Laufzeit der Suite: rund eine Minute (eine Messung auf dem Entwicklungsrechner: 
 | `.gitignore` | venv, Caches, Streamlit-Secrets |
 | `.streamlit/config.toml` | Streamlit-Einstellungen (keine Nutzungsstatistik) |
 | `app.py` | Streamlit-App: Kopf, Schnellstart, vier Experimente, Grenzen, Formeln |
-| `prp_core.py` | Kern, Kopie aus `ueberlebenszeit-planung/kern/uz_core.py` (SplitMix64, Eingabeprüfung, Kaplan–Meier, Cox, Schoenfeld, Score-Test) plus `schoenfeld_at`, `score_at` |
+| `prp_core.py` | Kern, Kopie des gemeinsamen Kerns `uz_core.py` der Überlebenszeit-Linie (Stand 2026-11-10; SplitMix64, Eingabeprüfung, Kaplan–Meier, Cox, Schoenfeld, Score-Test) plus `schoenfeld_at`, `score_at` |
 | `prp_algorithm.py` | Einheiten: Residuen-Tabelle, Phasenschätzung, Band, skalierte Residuen, Glätter, Wilson-Intervall, Tabelle einlesen |
 | `prp_scenario.py` | Welten (Weibull-Gruppen, Abgleich der Skala), Simulation |
 | `prp_evaluation.py` | Einstellungen, Analysen, Verdikte, Zugriff auf die Messdatei |
@@ -214,4 +214,4 @@ Gebaut mit Streamlit, Plotly und NumPy.
 
 ---
 
-Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html).
+Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zur Reihe: [Überlebenszeit: zensierte Zeiten lesen](https://sebastianhanisch.net/konzepte-ueberlebenszeit.html).

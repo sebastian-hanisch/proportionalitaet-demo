@@ -296,7 +296,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 **Grenzen.** Die Verwerfensraten gelten für diese vier Welten (Formverletzungen der Weibull-Verteilung mit Hazard-Verhältnis 1,8 bei Tag 5, dazu die Kreuzung mit gleichem Median; Zensierung U(0, 20)) und für 100 oder 300 je Gruppe.
 Die Grenze zwischen früher und später Phase ist gewählt, nicht gemessen; für eine andere Grenze ist nichts gemessen. Die Glättung der Residuen ist ein selbst gebauter Gauß-Kern-Glätter,
 kein Standardverfahren aus einer Bibliothek; an den Rändern zieht sie zur Mitte (Randverzerrung). Der Test ist ein eigener Score-Test, keine Fremdimplementierung.
-Die gezeigten Messwerte stammen von Zufallszahlen einer eigenen Quelle (SplitMix64); die Zahlen der Vormessung weichen zufallsbedingt ab.
+Die gezeigten Messwerte stammen von Zufallszahlen einer eigenen Quelle (SplitMix64); eine erste Messung mit einem anderen Zufallsgenerator (NumPy, 200 Läufe) gab zufallsbedingt etwas andere Zahlen; es gelten die Zahlen dieser Demo.
 
 **Bekannte Probleme und Unsicherheiten.** Mit stetigem Merkmal ist die Probe nicht gemessen. Bei perfekter Trennung (alle Ereignisse einer Gruppe vor allen der anderen) gibt es keinen endlichen Schätzer;
 die App meldet das, statt eine Zahl zu zeigen. Das Band in Experiment 2 besteht aus nur {C.BAND_RUNS} Läufen und ist entsprechend grob. Die Oberfläche ist mit dem Streamlit-Testwerkzeug geprüft und einmal im Browser geladen und angesehen,
@@ -370,5 +370,5 @@ st.markdown("---")
 st.caption(
     "Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – "
     "Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). "
-    "Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html)."
+    "Mehr zur Reihe: [Überlebenszeit: zensierte Zeiten lesen](https://sebastianhanisch.net/konzepte-ueberlebenszeit.html)."
 )

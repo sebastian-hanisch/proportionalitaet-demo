@@ -1,6 +1,6 @@
 """Kern der Demo „Proportionalität prüfen“: Zufall, Eingabeprüfung, Kaplan–Meier, Cox, Schoenfeld-Residuen, Score-Test.
 
-Kopie aus ueberlebenszeit-planung/kern/uz_core.py, Stand 2026-11-10. Gestrichen: Normal- und Lognormal-Zufall, Quantile, Greenwood-Band,
+Kopie des gemeinsamen Kerns uz_core.py der Überlebenszeit-Linie, Stand 2026-11-10. Gestrichen: Normal- und Lognormal-Zufall, Quantile, Greenwood-Band,
 Aalen–Johansen, Weibull-Anpassung und alles, was diese Demo nicht braucht. Geändert gegenüber der Vorlage nur: `schoenfeld` ruft jetzt die neue
 Einheit `schoenfeld_at` auf (Residuen bei einem vorgegebenen β, nicht nur bei β̂; die Rechnung selbst ist dieselbe). Neu ist ausschließlich
 `schoenfeld_at` samt `score_at`. Nichts anderes wurde geändert. Stand der Kopie enthält die Korrektur vom Abend des 2026-11-10 in `cox_fit`: „Konvergenz“ mit Standardfehler > 50 oder |β̂| > 20
