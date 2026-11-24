@@ -28,7 +28,7 @@ Die erste Messung ist ein einfaches Skript, das vor dem Bau der Demo lief (NumPy
   +0,534 ± 0,008 und −1,611 ± 0,011.
 - **Verwerfensraten:** die Werte der ersten Messung (6,5 / 30,0 / 89,0 / 100 % bei 100 je Gruppe, 5,0 / 74,5 / 100 / 100 % bei 300) liegen innerhalb der Streuung von 200 Läufen von den hier gemessenen; die Reihenfolge und die Aussage
   „leichte Verletzung bei 100 je Gruppe in weniger als der Hälfte der Läufe“ bleiben (70 von 200 (35,0 %), Gegenprobe 192 von 600).
-- **Residuen skaliert und geglättet.** Ursprünglich vorgesehen waren Schoenfeld-Residuen mit Glättung. Hier werden die Residuen skaliert (damit sie um β̂ bzw. β(t) liegen, siehe 📐) und mit einem selbst gebauten Gauß-Kern-Glätter über den Rang der
+- **Residuen skaliert und geglättet.** Ursprünglich vorgesehen waren Schoenfeld-Residuen mit Glättung. Hier werden die Residuen skaliert (damit sie um β̂ bzw. β(t) liegen, siehe 📐) und mit einem ohne Fremdpaket gebauten Gauß-Kern-Glätter über den Rang der
   Ereigniszeit geglättet. Der Glätter ist an den simulierten Welten gemessen (Tabelle „Glättung“): innen nah an der Wahrheit, am rechten Rand zur Mitte hin verzerrt.
 - **Ergänzt gegenüber der ersten Messung:** die Phasengrenze ist ein Regler (in der ersten Messung war sie fest gewählt, ohne Messung); Experiment 1 hat ein Eingabefeld statt eines festen Beispiels, damit die Randfälle (Zeit 0, nur ein Ereigniszeitpunkt, ein einziges Ereignis)
   in der App mit Meldung sichtbar sind.
@@ -125,7 +125,7 @@ und dass jede Zahl dieser Tabellen in der README steht. Die übrigen Zellen rech
 - **Phasengrenze gewählt:** die Grenze (Voreinstellung 4 Tage) ist nicht aus den Daten abgeleitet; die Messung gilt für 4 Tage, der Regler zeigt nur eine Stichprobe und ein Band über 50 Läufe, keine Messung.
 - **Der Test** ist ein eigener Score-Test mit dem Rang der Ereigniszeit als Zeitfunktion, keine Fremdimplementierung; andere Zeitfunktionen (Zeit selbst, Logarithmus der Zeit) sind nicht gemessen. Der Kern ist gegen einen unabhängigen Rechenweg im Test geprüft,
   nicht gegen ein Fremdpaket (`lifelines`, `statsmodels` sind nicht im Test-Umfeld).
-- **Glättung:** selbst gebauter Gauß-Kern-Glätter, am rechten Rand zur Mitte hin verzerrt (Tabelle „Glättung“); die Residuen liegen bei einer Gruppe als Merkmal in zwei Bändern.
+- **Glättung:** ohne Fremdpaket gebauter Gauß-Kern-Glätter, am rechten Rand zur Mitte hin verzerrt (Tabelle „Glättung“); die Residuen liegen bei einer Gruppe als Merkmal in zwei Bändern.
 - **Ursachen sind Deutungen:** dass die Phasen-Schätzungen in der Kreuzung auseinanderliegen, ist gemessen; warum (Mittelung eines Verhältnisses, das seine Richtung ändert) ist die Erklärung, nicht eine eigene Messung.
 - **Experiment 4:** τ wird fest gewählt; ein nach den Daten gewähltes τ ist nicht geprüft. Die mittlere Lebenszeit braucht keine Annahme über die Verhältnisse, beantwortet aber eine andere Frage.
 - **Quellen:** für diese Demo wurden keine Originalquellen gelesen; die Formeln sind unabhängig nachgerechnet (Orakel-Tests), die Skalierung der Residuen ist als Näherung hergeleitet und gemessen.
